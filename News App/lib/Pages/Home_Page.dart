@@ -33,7 +33,11 @@ class HomePage extends StatelessWidget {
         image: 'assets/technology.jpeg',
         page: () => TechnologyPage()),
     CategoryModel(
-        name: 'General', image: 'assets/general.png', page: () => HomePage(category: "general",)),
+        name: 'General',
+        image: 'assets/general.png',
+        page: () => HomePage(
+              category: "general",
+            )),
   ];
   HomePage({super.key, required this.category});
   @override
@@ -61,7 +65,7 @@ class HomePage extends StatelessWidget {
         child: CustomScrollView(
           physics: BouncingScrollPhysics(),
           slivers: [
-            SliverToBoxAdapter(child: CategoryListview(itemList: item)),
+            SliverToBoxAdapter(child: CategoryListView(itemList: item)),
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 10,

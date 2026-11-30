@@ -2,9 +2,9 @@ import 'package:app/Models/category_model.dart';
 import 'package:app/Widgets/category_item.dart';
 import 'package:flutter/material.dart';
 
-class CategoryListview extends StatelessWidget {
-  List<CategoryModel> itemList;
-  CategoryListview({
+class CategoryListView extends StatelessWidget {
+  final List<CategoryModel> itemList;
+  const CategoryListView({
     super.key,
     required this.itemList,
   });

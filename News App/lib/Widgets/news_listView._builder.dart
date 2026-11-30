@@ -13,7 +13,7 @@ class NewsGenerator extends StatefulWidget {
 }
 
 class _NewsGeneratorState extends State<NewsGenerator> {
-  var future;
+  Future<List<ArticleModel>>? future;
 
   @override
   void initState() {
