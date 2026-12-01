@@ -5,19 +5,17 @@ import 'package:chatapp/costants.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-class ChatScreen extends StatefulWidget {
+class ChatScreen extends StatelessWidget {
   static String id = "chatScreen";
 
-  @override
-  State<ChatScreen> createState() => _ChatScreenState();
-}
-
-class _ChatScreenState extends State<ChatScreen> {
   CollectionReference messages = FirebaseFirestore.instance.collection(
     kMessagesCollection,
   );
+
   final TextEditingController controller = TextEditingController();
+
   final ScrollController scrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
     var userEmail = ModalRoute.of(context)!.settings.arguments;
@@ -30,6 +28,7 @@ class _ChatScreenState extends State<ChatScreen> {
             messagesList.add(MessageModel.fromjson(snapshot.data!.docs[i]));
           }
           return Scaffold(
+            backgroundColor: const Color.fromARGB(255, 231, 231, 231),
             appBar: AppBar(
               centerTitle: true,
               backgroundColor: kPrimaryColor,
